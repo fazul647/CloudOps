@@ -1,10 +1,10 @@
+require("dotenv").config();
+
 const express = require("express");
 const cors = require("cors");
 const path = require("path");
 const connectDB = require("./config/db");
 const incidentRoutes = require("./routes/incidentRoutes");
-
-require("dotenv").config();
 
 const app = express();
 
@@ -20,7 +20,7 @@ app.get("/api/health", (req, res) => {
   });
 });
 
-// Keep unknown API requests as JSON 404s instead of returning the React app.
+// Return JSON for unknown API paths.
 app.use("/api", (req, res) => {
   res.status(404).json({
     success: false,
@@ -28,9 +28,8 @@ app.use("/api", (req, res) => {
   });
 });
 
-// Serve the built React app from this same Express service.
+// Serve the built React app.
 const clientDist = path.join(__dirname, "../client/dist");
-
 app.use(express.static(clientDist));
 
 // Let React Router handle direct visits and page refreshes.
@@ -48,7 +47,7 @@ const startServer = async () => {
   await connectDB();
 
   app.listen(PORT, () => {
-    console.log(CloudOps server running on port ${PORT});
+    console.log("CloudOps server running on port " + PORT);
   });
 };
 
