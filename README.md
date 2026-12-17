@@ -127,10 +127,9 @@ Add the following:
 
 ```env
 PORT=5000
-MONGO_URI=your_mongodb_connection_string
-```
+MONGO_URI=mongodb+srv://fazulahammads_db_user:a7bHUrhRFyJcIEWc@cloudops-cluster.zo3u5mm.mongodb.net/CloudOps?retryWrites=true&w=majority```
 
-Replace the MongoDB value with your own connection string.
+
 
 **Note:** Never upload your `.env` file or database credentials to GitHub.
 
@@ -185,13 +184,9 @@ The API base URL is:
 | PATCH | `/incidents/:id` | Update an incident |
 | GET | `/incidents/:id/history` | Retrieve incident history |
 
-## 8. Screenshots and Demonstration
 
-Application screenshots will be added here.
 
-### Dashboard
 
-![CloudOps Dashboard](screenshots/dashboard.png)
 
 ### Incidents Management
 
