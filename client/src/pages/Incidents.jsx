@@ -64,7 +64,7 @@ function Incidents() {
         <h2>All Incidents</h2>
         <p>View and monitor all reported incidents.</p>
 
-        <button onClick={() => setShowForm(true)}>+ Create Incident</button>
+        <button className="btn-primary" onClick={() => setShowForm(true)}>+ Create Incident</button>
       </div>
 
       {showForm && (
@@ -155,7 +155,10 @@ function Incidents() {
                   </td>
                   <td>{incident.assignedTo}</td>
                   <td>
-                    <button onClick={() => setSelectedIncident(incident)}>
+                    <button
+                      className="btn-edit"
+                      onClick={() => setSelectedIncident(incident)}
+                    >
                       Edit
                     </button>
                   </td>

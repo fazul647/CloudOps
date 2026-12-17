@@ -20,6 +20,8 @@ function Dashboard() {
   const [recentIncidents, setRecentIncidents] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [engineers, setEngineers] = useState([]);
+  const [incidentsError, setIncidentsError] = useState("");
 
   useEffect(() => {
     const fetchStats = async () => {
@@ -29,12 +31,30 @@ function Dashboard() {
       } catch (err) {
         setError("Unable to load dashboard statistics.");
         console.error(err);
+      }
+
+      try {
+        const incidentsResponse = await API.get("/incidents");
+        const incidents = incidentsResponse.data.data;
+
+        setRecentIncidents(incidents.slice(0, 5));
+
+        // Unique names (ignoring case), without blanks or "Unassigned"
+        const names = new Map();
+        incidents.forEach(({ assignedTo }) => {
+          const name = (assignedTo || "").trim();
+          const key = name.toLowerCase();
+          if (key && key !== "unassigned" && !names.has(key)) {
+            names.set(key, name);
+          }
+        });
+        setEngineers([...names.values()].sort((x, y) => x.localeCompare(y)));
+      } catch (err) {
+        setIncidentsError("Unable to load incidents.");
+        console.error(err);
       } finally {
         setLoading(false);
       }
-      const incidentsResponse = await API.get("/incidents");
-
-setRecentIncidents(incidentsResponse.data.data.slice(0, 5));
     };
 
     fetchStats();
@@ -85,35 +105,67 @@ setRecentIncidents(incidentsResponse.data.data.slice(0, 5));
         />
       </div>
       <div className="recent-incidents">
-  <h2>Recent Incidents</h2>
-  <p>Latest reported incidents in CloudOps.</p>
+        <h2>Recent Incidents</h2>
+        <p>Latest reported incidents in CloudOps.</p>
 
-  {recentIncidents.length === 0 ? (
-    <p>No recent incidents available.</p>
-  ) : (
-    <table className="incidents-table">
-      <thead>
-        <tr>
-          <th>Incident</th>
-          <th>Priority</th>
-          <th>Status</th>
-          <th>Assigned To</th>
-        </tr>
-      </thead>
+        {incidentsError ? (
+          <p>{incidentsError}</p>
+        ) : recentIncidents.length === 0 ? (
+          <p>No recent incidents available.</p>
+        ) : (
+          <div className="table-scroll">
+            <table className="incidents-table">
+              <thead>
+                <tr>
+                  <th>Incident</th>
+                  <th>Priority</th>
+                  <th>Status</th>
+                  <th>Assigned To</th>
+                </tr>
+              </thead>
 
-      <tbody>
-        {recentIncidents.map((incident) => (
-          <tr key={incident._id}>
-            <td>{incident.title}</td>
-            <td>{incident.priority}</td>
-            <td>{incident.status}</td>
-            <td>{incident.assignedTo}</td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
-  )}
-</div>
+              <tbody>
+                {recentIncidents.map((incident) => (
+                  <tr key={incident._id}>
+                    <td>{incident.title}</td>
+                    <td>
+                      <span className={`priority-badge ${(incident.priority || "").toLowerCase()}`}>
+                        {incident.priority}
+                      </span>
+                    </td>
+                    <td>
+                      <span className={`status-badge ${(incident.status || "").toLowerCase().replace(" ", "-")}`}>
+                        {incident.status}
+                      </span>
+                    </td>
+                    <td>{incident.assignedTo}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </div>
+
+      <section className="engineers-section">
+        <h2>Engineers</h2>
+        {incidentsError ? (
+          <p>{incidentsError}</p>
+        ) : engineers.length === 0 ? (
+          <p>No engineers assigned yet.</p>
+        ) : (
+          <ul className="engineer-list">
+            {engineers.map((name) => (
+              <li key={name}>
+                <span className="engineer-avatar" aria-hidden="true">
+                  {name.charAt(0).toUpperCase()}
+                </span>
+                {name}
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
     </div>
   );
 }
