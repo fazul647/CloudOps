@@ -123,19 +123,18 @@ npm install
 
 Create a `.env` file inside the `server` directory.
 
-Add the following:
+Add the following configuration:
 
 ```env
 PORT=5000
 MONGO_URI=mongodb+srv://fazulahammads_db_user:a7bHUrhRFyJcIEWc@cloudops-cluster.zo3u5mm.mongodb.net/CloudOps?retryWrites=true&w=majority```
 
 
-
-**Note:** Never upload your `.env` file or database credentials to GitHub.
+**Important:** Keep your database credentials private. Never upload your `.env` file or database credentials to GitHub.
 
 ### Step 4: Install Frontend Dependencies
 
-Open another terminal and run:
+Open another terminal from the project root and run:
 
 ```bash
 cd CloudOps/client
@@ -184,17 +183,7 @@ The API base URL is:
 | PATCH | `/incidents/:id` | Update an incident |
 | GET | `/incidents/:id/history` | Retrieve incident history |
 
-
-
-
-
-### Incidents Management
-
-![CloudOps Incidents](screenshots/incidents.png)
-
-**Demonstration Video:** Add your public demonstration video link here after uploading it.
-
-## 9. AI Development Experience – Code0
+## 8. AI Development Experience – Code0
 
 The Code0 VS Code extension was connected to the CloudOps GitHub repository and used to create an approved plan for frontend user-interface improvements.
 
@@ -212,9 +201,9 @@ An unintended CSS change affected the original application layout. I used Git to
 
 Claude AI was also used later for frontend improvements. I reviewed the changes and focused on preserving the existing application functionality.
 
-## 10. Testing
+## 9. Testing
 
-The following application functions should be verified before submission:
+The following application functions were considered during development and should be verified in the running application:
 
 - Dashboard statistics.
 - Incident creation and retrieval.
@@ -225,11 +214,12 @@ The following application functions should be verified before submission:
 - Incident history.
 - Search and filtering.
 
-## 11. Security
+## 10. Security
 
 - Environment variables are stored in `.env`.
 - Database credentials should never be committed to GitHub.
 - The `.gitignore` file excludes sensitive environment files and unnecessary dependencies.
+- Use your own MongoDB connection string when running the project.
 
 ## Author
 
